@@ -63,4 +63,4 @@ Code comments and prompts are mostly in French. The internal name `businessagent
 
 ## License
 
-MIT, © 2026 Louan Bardou. Third-party files are listed in [LICENSE](LICENSE).
+MIT, © 2026 Louan Bardou. Third-party files are listed in [NOTICE](NOTICE).
