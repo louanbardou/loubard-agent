@@ -1,8 +1,8 @@
 # Loubard Agent
 
-**My own agent, on my own server.** It chats, plans, runs code in a sandbox, publishes small apps, creates virtual machines and, when I allow it, runs commands on the host, up to root. I drive it from a browser or my iPhone.
+A self-hosted agent. It chats, plans, runs code in a sandbox, publishes small apps, creates virtual machines and, when I allow it, runs commands on the host, up to root. I drive it from a browser or my iPhone.
 
-I'm Louan Bardou. I started this project, set its constraints, made the design calls, and run it on my own hardware. This repository is what I learned, cleaned up so that you can reuse it. [Version française](README.fr.md).
+[Version française](README.fr.md).
 
 > **Read [docs/SECURITY.md](docs/SECURITY.md) before installing.** One password can give root on the server. It is built for a single user.
 

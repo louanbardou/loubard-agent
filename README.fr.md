@@ -1,8 +1,8 @@
 # Loubard Agent
 
-**Mon agent, sur mon serveur.** Il discute, planifie, exécute du code dans un bac à sable, publie de petites apps, crée des machines virtuelles et, si je l'autorise, lance des commandes sur le serveur, jusqu'à root. Je le pilote depuis un navigateur ou mon iPhone.
+Un agent auto-hébergé. Il discute, planifie, exécute du code dans un bac à sable, publie de petites apps, crée des machines virtuelles et, si je l'autorise, lance des commandes sur le serveur, jusqu'à root. Je le pilote depuis un navigateur ou mon iPhone.
 
-Je suis Louan Bardou. J'ai lancé ce projet, fixé ses contraintes, tranché les choix de conception, et je le fais tourner sur mon matériel. Ce dépôt rassemble ce que j'en ai tiré, nettoyé pour être réutilisé. [English version](README.md).
+[English version](README.md).
 
 > **Lis [docs/SECURITY.md](docs/SECURITY.md) avant d'installer.** Un seul mot de passe peut donner root sur le serveur. Le projet est pensé pour un seul utilisateur.
 
