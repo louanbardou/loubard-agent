@@ -1,0 +1,14 @@
+.env
+*.env
+!*.env.example
+data/
+*.log
+node_modules/
+__pycache__/
+ios/build/
+ios/*.xcodeproj/
+.server-hash
+.pod_id
+.pod_url
+.pod_profile
+.DS_Store

@@ -1,0 +1,20 @@
+// droits des clés du coffre : node tests/vault.js
+const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-')); process.env.VAULT_DIR = path.join(tmp, 'v'); process.env.VAULT_DATA = path.join(tmp, 'd');
+const put = (r, t) => { const p = path.join(process.env.VAULT_DIR, r); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); };
+put('Projects/a.md', 'alpha ananas'); put('Projects/clinique.md', 'dossier patient ananas'); put('Voice/x.md', 'ananas voix'); put('Notes/n.md', 'ananas notes'); put('.git/config', 'x'); fs.writeFileSync(path.join(tmp, 'dehors.md'), 'HORS');
+fs.symlinkSync(path.join(tmp, 'dehors.md'), path.join(process.env.VAULT_DIR, 'Projects/lien.md')); fs.symlinkSync(tmp, path.join(process.env.VAULT_DIR, 'Projects/dir'));
+const v = require('../app/vault');
+let n = 0; const t = (name, f) => { f(); n++; };
+const neu = v.createKey('neuf'), k0 = v.identify('Bearer ' + neu.token);
+t('clé neuve : rien', () => { assert(k0); assert.deepStrictEqual(v.list(k0).files, []); assert.strictEqual(v.list(k0).dirs.length, 0); assert.throws(() => v.read(k0, 'Projects/a.md')); assert.throws(() => v.write(k0, 'Projects/b.md', 'x')); });
+v.setPerms(neu.id, { read: ['Projects'], write: ['Projects'] }); const k = v.identify('Bearer ' + neu.token);
+t('dossier autorisé seulement', () => { assert.strictEqual(v.read(k, 'Projects/a.md').text, 'alpha ananas'); assert.throws(() => v.read(k, 'Notes/n.md')); assert.throws(() => v.read(k, 'Voice/x.md')); assert.deepStrictEqual(v.search(k, 'ananas').map(h => h.path), ['Projects/a.md']); });
+t('sensible caché, non écrasable', () => { assert.throws(() => v.read(k, 'Projects/clinique.md')); assert.throws(() => v.write(k, 'Projects/clinique.md', 'x')); assert.throws(() => v.append(k, 'Projects/clinique.md', 'x')); });
+t('traversée et fichiers cachés', () => { for (const p of ['../dehors.md', 'Projects/../../dehors.md', '/etc/passwd', '.git/config', 'Projects/.x.md', 'Projects\\..\\..\\dehors.md']) assert.throws(() => v.read(v.OWNER, p), p); assert.throws(() => v.write(v.OWNER, '../x.md', 'x')); });
+t('liens symboliques', () => { assert.throws(() => v.read(v.OWNER, 'Projects/lien.md')); assert.throws(() => v.read(v.OWNER, 'Projects/dir/dehors.md')); assert.throws(() => v.write(v.OWNER, 'Projects/dir/y.md', 'x')); assert.throws(() => v.list(v.OWNER, 'Projects/dir')); assert(!v.search(v.OWNER, 'HORS').length); });
+t('Voice en lecture seule, secrets refusés', () => { assert.throws(() => v.write(v.OWNER, 'Voice/x.md', 'x')); assert.throws(() => v.write(k, 'Projects/s.md', 'password: abcd1234efgh')); assert.throws(() => v.write(k, 'Projects/s.md', 'sk-abcdefghijklmnopqrstuvwxyz123')); });
+t('écriture et ajout', () => { v.write(k, 'Projects/new/c.md', 'un'); v.append(k, 'Projects/new/c.md', 'deux'); assert.strictEqual(v.read(k, 'Projects/new/c.md').text, 'un\n\ndeux\n'); });
+t('mauvaise clé, clé révoquée', () => { assert.strictEqual(v.identify('Bearer ' + neu.token.slice(0, -2) + 'aa'), null); assert.strictEqual(v.identify(''), null); v.revoke(neu.id); assert.strictEqual(v.identify('Bearer ' + neu.token), null); });
+t('clés hachées, Muse par défaut', () => { assert(!fs.readFileSync(path.join(process.env.VAULT_DATA, 'vault-keys.json'), 'utf8').includes(neu.token)); const m = v.profile('muse'); assert(!v.visible(m, 'Voice/x.md') && v.visible(m, 'Projects/a.md') && !v.visible(m, 'Projects/clinique.md') && !v.visible(m, 'Notes/n.md')); });
+fs.rmSync(tmp, { recursive: true, force: true }); console.log(`vault : ${n} ok`);

@@ -1,0 +1,70 @@
+{
+  "default": "max",
+  "profiles": [
+    {
+      "id": "max",
+      "label": "Qualité max — Q8_K_P · 48 Go",
+      "quant": "Q8_K_P",
+      "ctx": 65536,
+      "vision": 1,
+      "disk": 70,
+      "gpus": [
+        "NVIDIA A40",
+        "NVIDIA RTX A6000",
+        "NVIDIA L40",
+        "NVIDIA L40S",
+        "NVIDIA RTX 6000 Ada Generation",
+        "NVIDIA A100 80GB PCIe"
+      ],
+      "note": "Le plus fidèle. Vision. Contexte 65k. ≈ 0,59–1,09 $/h (48 Go), 2,09 $/h en repli A100.",
+      "vram": 40
+    },
+    {
+      "id": "rapide",
+      "label": "Rapide — Q8_K_P · A100 80 Go",
+      "quant": "Q8_K_P",
+      "ctx": 131072,
+      "vision": 1,
+      "disk": 70,
+      "gpus": [
+        "NVIDIA A100 80GB PCIe",
+        "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      ],
+      "note": "Même qualité, environ 2× plus de tokens/s, contexte 131k. ≈ 2,09 $/h (RTX PRO 6000 : 2,69 $/h en repli).",
+      "vram": 47
+    },
+    {
+      "id": "standard",
+      "label": "Standard — IQ4_XS · 32 Go",
+      "quant": "IQ4_XS",
+      "ctx": 131072,
+      "vision": 1,
+      "disk": 50,
+      "gpus": [
+        "NVIDIA A40",
+        "NVIDIA RTX A6000",
+        "NVIDIA L40",
+        "NVIDIA L40S",
+        "NVIDIA RTX 6000 Ada Generation"
+      ],
+      "note": "Quantification 4 bits : un peu moins précis, ≈ 21 Go de poids + ≈ 8 Go de mémoire de contexte (131 072 tokens, conversations longues). ≈ 0,59–1,09 $/h selon le GPU obtenu. Sur 24 Go, prends « Éco ».",
+      "vram": 32
+    },
+    {
+      "id": "eco",
+      "label": "Économique — IQ3_M · 20 Go",
+      "quant": "IQ3_M",
+      "ctx": 32768,
+      "vision": 0,
+      "disk": 40,
+      "gpus": [
+        "NVIDIA RTX A4500",
+        "NVIDIA RTX 4000 Ada Generation",
+        "NVIDIA RTX A5000",
+        "NVIDIA GeForce RTX 3090"
+      ],
+      "note": "Le moins cher : 3 bits, qualité nettement moindre (erreurs d'outils plus probables), sans vision. ≈ 0,25–0,50 $/h.",
+      "vram": 17
+    }
+  ]
+}
